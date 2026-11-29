@@ -22,7 +22,7 @@ This chatbot answers customer questions about Price, Features, Battery, Delivery
 3. Or open Live Link below
 
 ## 🔗 Live Demo
-https://your-username.github.io/CodeAlpha_Chatbot_for_FAQs/chatbot.html
+https://shalini-py.github.io/CodeAlpha_Chatbot_for_FAQs/chatbot.html
 
 ## 📝 Example Questions You Can Ask
 - What is the price?
@@ -32,5 +32,5 @@ https://your-username.github.io/CodeAlpha_Chatbot_for_FAQs/chatbot.html
 - What is return policy?
 - Battery life?
 
-## 👩‍💻 Made For
-CodeAlpha Internship
+## Author
+Shalini
