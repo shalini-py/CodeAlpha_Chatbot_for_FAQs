@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFit - Product FAQ Chatbot</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+.chat-container {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+.header {
+    background: #0f172a;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+.header h2 { margin: 0; }
+.header p { margin: 5px 0 0 0; font-size: 13px; opacity: 0.9; }
+.chat-box {
+    height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.msg {
+    padding: 10px 14px;
+    border-radius: 15px;
+    max-width: 80%;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.user-msg {
+    background: #0f172a;
+    color: white;
+    align-self: flex-end;
+}
+.bot-msg {
+    background: #f1f5f9;
+    color: #111;
+    align-self: flex-start;
+}
+.quick-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 15px 10px 15px;
+}
+.quick-btns button {
+    background: #e2e8f0;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.input-area {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+.input-area input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+}
+.input-area button {
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-left: 8px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">
+        <h2>NovaFit Smartwatch</h2>
+        <p>Product FAQ Assistant - Ask about Price, Features, Delivery & More</p>
+    </div>
+    <div class="chat-box" id="chatBox">
+        <div class="msg bot-msg">Hello! I am NovaFit Assistant. You can ask me about price, features, battery, delivery, warranty or return policy of NovaFit Smartwatch.</div>
+    </div>
+    <div class="quick-btns">
+        <button onclick="askQuick('What is the price?')">Price</button>
+        <button onclick="askQuick('What are the features?')">Features</button>
+        <button onclick="askQuick('Delivery time?')">Delivery</button>
+        <button onclick="askQuick('What is warranty?')">Warranty</button>
+        <button onclick="askQuick('What is return policy?')">Return Policy</button>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask about NovaFit..." onkeypress="checkEnter(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function askQuick(text) {
+    document.getElementById("userInput").value = text;
+    sendMessage();
+}
+function checkEnter(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+}
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let text = input.value.trim();
+    if (text === "") return;
+    let chatBox = document.getElementById("chatBox");
+    let userDiv = document.createElement("div");
+    userDiv.className = "msg user-msg";
+    userDiv.innerText = text;
+    chatBox.appendChild(userDiv);
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+    setTimeout(function() {
+        let reply = getBotReply(text.toLowerCase());
+        let botDiv = document.createElement("div");
+        botDiv.className = "msg bot-msg";
+        botDiv.innerText = reply;
+        chatBox.appendChild(botDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+}
+function getBotReply(msg) {
+    if (msg.includes("price") || msg.includes("cost") || msg.includes("discount") || msg.includes("offer")) {
+        return "NovaFit Smartwatch price is Rs. 2,999. Currently there is a 25% launch offer, original price was Rs. 3,999. You also get free shipping.";
+    }
+    if (msg.includes("feature") || msg.includes("spec")) {
+        return "NovaFit has Heart Rate Monitor, SpO2 Tracking, Sleep Tracking, 100+ Sports Modes, Bluetooth Calling, 1.85 inch HD Display and IP68 Water Resistant.";
+    }
+    if (msg.includes("battery") || msg.includes("charge")) {
+        return "NovaFit gives up to 10 days battery life on normal use and 7 days on heavy use. It takes only 2 hours for full charging with magnetic charger.";
+    }
+    if (msg.includes("delivery") || msg.includes("shipping") || msg.includes("order")) {
+        return "We deliver all over India within 3 to 5 working days. You get free shipping and live tracking on your order.";
+    }
+    if (msg.includes("warranty") || msg.includes("guarantee")) {
+        return "NovaFit comes with 1 Year Brand Warranty. It covers manufacturing defects and display issues.";
+    }
+    if (msg.includes("return") || msg.includes("refund") || msg.includes("exchange")) {
+        return "We have a 7-day easy return policy. If you are not satisfied, you can return within 7 days for a full refund. Product should be in original condition.";
+    }
+    if (msg.includes("water") || msg.includes("waterproof") || msg.includes("swim")) {
+        return "Yes, NovaFit is IP68 Water Resistant. You can wear it while washing hands or in rain, but we suggest not to use it for swimming.";
+    }
+    if (msg.includes("compatible") || msg.includes("android") || msg.includes("iphone") || msg.includes("ios") || msg.includes("connect")) {
+        return "NovaFit works with both Android (version 8.0+) and iOS (version 12+). You just need to download the NovaFit App and connect via Bluetooth.";
+    }
+    if (msg.includes("hello") || msg.includes("hi") || msg.includes("hey")) {
+        return "Hello! Welcome to NovaFit. You can ask me about Price, Features, Battery, Delivery, Warranty or Return Policy.";
+    }
+    if (msg.includes("thank")) {
+        return "You are welcome! Let me know if you need any other help with NovaFit.";
+    }
+    return "Sorry, I can help you with Price, Features, Battery, Delivery, Warranty, Return Policy and Compatibility of NovaFit Smartwatch. Please ask one of these.";
+}
+</script>
+
+</body>
+</html>
